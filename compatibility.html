@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Printer Compatibility Checker - PrinterTech Support. Check if your printer works with Windows, macOS, Linux, Chrome OS, and mobile devices. Find drivers and setup guides.">
+    <meta name="theme-color" content="#1e3a5f">
+    <title>Compatibility Checker | PrinterTech Support</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --navy-900: #0f1e33; --navy-700: #1e3a5f; --navy-500: #2d5a87; --navy-300: #4a7ab8; --navy-100: #d6e4f0; --amber-500: #e88d2a; --amber-400: #f0a04a; --amber-600: #d4781e; --white: #ffffff; --gray-50: #f8fafc; --gray-100: #f1f5f9; --gray-200: #e2e8f0; --gray-400: #94a3b8; --gray-600: #475569; --gray-800: #1e293b; --success: #16a34a; --radius-sm: 6px; --radius-md: 10px; --radius-lg: 16px; --shadow-sm: 0 1px 2px rgba(15, 30, 51, 0.05); --shadow-md: 0 4px 12px rgba(15, 30, 51, 0.08); --shadow-lg: 0 12px 32px rgba(15, 30, 51, 0.12); --shadow-xl: 0 20px 48px rgba(15, 30, 51, 0.15); --transition: 200ms ease; --max-width: 1200px; --header-height: 72px; }
+        @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; } }
+        * { box-sizing: border-box; margin: 0; padding: 0; } html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 16px; line-height: 1.6; color: var(--gray-800); background: var(--white); -webkit-font-smoothing: antialiased; }
+        .skip-link { position: absolute; top: -100%; left: 16px; padding: 12px 16px; background: var(--amber-500); color: var(--white); font-weight: 600; border-radius: var(--radius-md); z-index: 10000; text-decoration: none; } .skip-link:focus { top: 16px; }
+        .site-header { position: fixed; top: 0; left: 0; right: 0; height: var(--header-height); background: rgba(255, 255, 255, 0.96); backdrop-filter: saturate(180%) blur(12px); border-bottom: 1px solid var(--gray-200); z-index: 1000; }
+        .header-inner { max-width: var(--max-width); margin: 0 auto; padding: 0 24px; height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+        .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--navy-900); flex-shrink: 0; }
+        .logo-mark { width: 36px; height: 36px; background: linear-gradient(135deg, var(--navy-700) 0%, var(--navy-500) 100%); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; color: var(--white); font-weight: 700; font-size: 14px; letter-spacing: -0.5px; }
+        .logo-text { font-weight: 700; font-size: 1.125rem; letter-spacing: -0.02em; }
+        .main-nav { display: flex; align-items: center; gap: 8px; }
+        .nav-link { padding: 10px 16px; font-weight: 500; font-size: 0.9375rem; color: var(--gray-600); text-decoration: none; border-radius: var(--radius-sm); transition: color var(--transition), background var(--transition); }
+        .nav-link:hover, .nav-link:focus-visible { color: var(--navy-700); background: var(--gray-100); outline: none; }
+        .header-cta { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+        .phone-button { display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; background: var(--navy-700); color: var(--white); font-weight: 600; font-size: 1rem; text-decoration: none; border-radius: var(--radius-md); border: none; cursor: pointer; transition: background var(--transition), transform var(--transition), box-shadow var(--transition); white-space: nowrap; }
+        .phone-button:hover { background: var(--navy-900); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+        .phone-button:focus-visible { outline: 3px solid var(--amber-400); outline-offset: 3px; }
+        .phone-icon { width: 20px; height: 20px; flex-shrink: 0; }
+        .mobile-menu-btn { display: none; padding: 8px; background: transparent; border: none; cursor: pointer; border-radius: var(--radius-sm); }
+        .mobile-menu-btn:hover { background: var(--gray-100); }
+        .hamburger { width: 24px; height: 18px; position: relative; display: flex; flex-direction: column; justify-content: space-between; }
+        .hamburger span { display: block; width: 100%; height: 2px; background: var(--navy-700); border-radius: 2px; transition: transform var(--transition), opacity var(--transition); }
+        .mobile-menu { position: fixed; top: var(--header-height); left: 0; right: 0; background: var(--white); border-bottom: 1px solid var(--gray-200); padding: 16px 24px; display: none; flex-direction: column; gap: 8px; box-shadow: var(--shadow-lg); z-index: 999; }
+        .mobile-menu.open { display: flex; }
+        .mobile-menu .nav-link { display: block; padding: 16px; border-radius: var(--radius-md); }
+        .mobile-menu .phone-button { width: 100%; justify-content: center; margin-top: 8px; }
+        .page-hero { padding: calc(var(--header-height) + 60px) 24px 80px; background: linear-gradient(180deg, var(--gray-50) 0%, var(--white) 100%); border-bottom: 1px solid var(--gray-200); text-align: center; }
+        .page-hero-inner { max-width: 800px; margin: 0 auto; }
+        .page-hero h1 { font-size: clamp(2.25rem, 5vw, 3.5rem); font-weight: 700; line-height: 1.15; color: var(--navy-900); letter-spacing: -0.03em; margin-bottom: 16px; }
+        .page-hero p { font-size: clamp(1.125rem, 2.5vw, 1.25rem); color: var(--gray-600); max-width: 640px; margin: 0 auto; }
+        .content-section { padding: 80px 24px; }
+        .content-inner { max-width: var(--max-width); margin: 0 auto; }
+        .section-header { text-align: center; margin-bottom: 48px; }
+        .section-label { display: inline-block; padding: 6px 14px; background: var(--navy-100); color: var(--navy-700); font-weight: 600; font-size: 0.8125rem; letter-spacing: 0.05em; text-transform: uppercase; border-radius: 100px; margin-bottom: 16px; }
+        .section-header h2 { font-size: clamp(1.875rem, 4vw, 2.5rem); font-weight: 700; line-height: 1.2; color: var(--navy-900); letter-spacing: -0.02em; }
+        .checker-form { max-width: 600px; margin: 0 auto 48px; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+        .form-group { display: flex; flex-direction: column; gap: 8px; }
+        .form-group.full-width { grid-column: 1 / -1; }
+        .form-label { font-weight: 500; font-size: 0.9375rem; color: var(--navy-700); }
+        .form-select, .form-input { padding: 14px 16px; background: var(--white); border: 1px solid var(--gray-200); border-radius: var(--radius-md); font-family: inherit; font-size: 1rem; color: var(--gray-800); transition: border-color var(--transition), box-shadow var(--transition); }
+        .form-select:focus, .form-input:focus { outline: none; border-color: var(--navy-500); box-shadow: 0 0 0 3px var(--navy-100); }
+        .form-select { cursor: pointer; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; padding-right: 44px; }
+        .check-btn { width: 100%; padding: 16px; background: var(--navy-700); color: var(--white); font-weight: 600; font-size: 1rem; border: none; border-radius: var(--radius-md); cursor: pointer; transition: background var(--transition), transform var(--transition); }
+        .check-btn:hover { background: var(--navy-900); transform: translateY(-1px); }
+        .check-btn:focus-visible { outline: 3px solid var(--amber-400); outline-offset: 3px; }
+        .result-card { display: none; max-width: 800px; margin: 0 auto; padding: 32px; background: var(--white); border: 1px solid var(--gray-200); border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); }
+        .result-card.active { display: block; animation: fadeIn 0.3s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .result-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px solid var(--gray-200); flex-wrap: wrap; }
+        .result-model { font-size: 1.25rem; font-weight: 600; color: var(--navy-900); }
+        .result-badge { padding: 6px 14px; border-radius: 100px; font-weight: 600; font-size: 0.875rem; }
+        .badge-supported { background: #dcfce7; color: #166534; }
+        .badge-partial { background: #fef3c7; color: #92400e; }
+        .badge-unsupported { background: #fee2e2; color: #991b1b; }
+        .result-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+        .compat-item { padding: 20px; background: var(--gray-50); border-radius: var(--radius-md); }
+        .compat-os { display: flex; align-items: center; gap: 10px; font-weight: 600; color: var(--navy-700); margin-bottom: 12px; }
+        .compat-os svg { width: 24px; height: 24px; flex-shrink: 0; }
+        .compat-status { display: flex; align-items: center; gap: 8px; font-size: 0.9375rem; }
+        .status-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+        .status-supported { background: var(--success); }
+        .status-partial { background: var(--amber-500); }
+        .status-unsupported { background: #ef4444; }
+        .compat-notes { font-size: 0.875rem; color: var(--gray-600); margin-top: 8px; }
+        .drivers-section { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--gray-200); }
+        .drivers-section h3 { font-size: 1rem; font-weight: 600; color: var(--navy-900); margin-bottom: 16px; }
+        .driver-links { display: flex; flex-wrap: wrap; gap: 12px; }
+        .driver-btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; background: var(--white); border: 1px solid var(--gray-200); border-radius: var(--radius-md); font-weight: 500; color: var(--navy-700); text-decoration: none; transition: border-color var(--transition), background var(--transition); }
+        .driver-btn:hover { border-color: var(--navy-300); background: var(--navy-50); }
+        .driver-btn svg { width: 18px; height: 18px; }
+        .quick-brands { background: var(--gray-50); padding: 64px 24px; border-radius: var(--radius-lg); margin-top: 48px; }
+        .brand-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; max-width: var(--max-width); margin: 0 auto; }
+        .brand-card { padding: 24px; background: var(--white); border: 1px solid var(--gray-200); border-radius: var(--radius-md); text-align: center; transition: border-color var(--transition), box-shadow var(--transition); }
+        .brand-card:hover { border-color: var(--navy-300); box-shadow: var(--shadow-md); }
+        .brand-card h4 { font-size: 1.125rem; font-weight: 600; color: var(--navy-900); margin-bottom: 8px; }
+        .brand-card p { font-size: 0.875rem; color: var(--gray-600); }
+        .cta-section { text-align: center; margin-top: 64px; padding: 48px 24px; background: var(--navy-700); border-radius: var(--radius-lg); color: var(--white); }
+        .cta-section h2 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 700; margin-bottom: 16px; }
+        .cta-section p { font-size: 1.125rem; color: var(--gray-200); max-width: 600px; margin: 0 auto 24px; }
+        .cta-btn { display: inline-flex; align-items: center; gap: 10px; padding: 16px 32px; background: var(--amber-500); color: var(--white); font-weight: 600; font-size: 1rem; border-radius: var(--radius-md); text-decoration: none; transition: background var(--transition), transform var(--transition); }
+        .cta-btn:hover { background: var(--amber-600); transform: translateY(-2px); }
+        .site-footer { background: var(--navy-900); color: var(--gray-200); padding: 60px 24px 32px; }
+        .footer-inner { max-width: var(--max-width); margin: 0 auto; }
+        .footer-grid { display: grid; grid-template-columns: 2fr repeat(4, 1fr); gap: 48px; margin-bottom: 48px; }
+        .footer-brand .logo { color: var(--white); margin-bottom: 16px; }
+        .footer-brand .logo-mark { background: linear-gradient(135deg, var(--navy-500) 0%, var(--amber-500) 100%); }
+        .footer-brand p { font-size: 0.9375rem; line-height: 1.7; color: var(--gray-400); max-width: 280px; }
+        .footer-column h4 { font-size: 0.875rem; font-weight: 600; color: var(--white); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 20px; }
+        .footer-links { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+        .footer-links a { font-size: 0.9375rem; color: var(--gray-300); text-decoration: none; transition: color var(--transition); }
+        .footer-links a:hover { color: var(--amber-400); }
+        .footer-bottom { padding-top: 24px; border-top: 1px solid rgba(148, 163, 184, 0.15); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+        .footer-copyright { font-size: 0.875rem; color: var(--gray-500); }
+        .footer-legal { display: flex; align-items: center; gap: 24px; }
+        .footer-legal a { font-size: 0.875rem; color: var(--gray-500); text-decoration: none; transition: color var(--transition); }
+        .footer-legal a:hover { color: var(--amber-400); }
+        .footer-social { display: flex; align-items: center; gap: 12px; }
+        .social-link { width: 40px; height: 40px; background: rgba(148, 163, 184, 0.1); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; color: var(--gray-400); transition: background var(--transition), color var(--transition); }
+        .social-link:hover { background: var(--amber-500); color: var(--white); }
+        @media (max-width: 1024px) { .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; } .footer-brand { grid-column: span 2; } }
+        @media (max-width: 768px) { :root { --header-height: 64px; } .main-nav { display: none; } .header-cta .phone-text { display: none; } .mobile-menu-btn { display: flex; } .page-hero { padding: calc(var(--header-height) + 40px) 20px 60px; } .content-section { padding: 60px 20px; } .form-row { grid-template-columns: 1fr; } .footer-grid { grid-template-columns: 1fr; gap: 32px; } .footer-brand { grid-column: auto; } .footer-bottom { flex-direction: column; text-align: center; } }
+        @media (max-width: 480px) { .header-inner { padding: 0 16px; } .logo-text { font-size: 1rem; } .phone-button { padding: 10px 14px; } }
+        *:focus-visible { outline: 3px solid var(--amber-400); outline-offset: 2px; }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <header class="site-header" role="banner">
+        <div class="header-inner">
+            <a href="index.html" class="logo" aria-label="Printer Tech Support - Home"><span class="logo-mark" aria-hidden="true">PT</span><span class="logo-text">PrinterTech Support</span></a>
+            <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                <a href="index.html#support" class="nav-link">Support</a>
+                <a href="index.html#drivers" class="nav-link">Drivers</a>
+                <a href="index.html#troubleshooting" class="nav-link">Troubleshooting</a>
+                <a href="index.html#warranty" class="nav-link">Warranty</a>
+                <a href="index.html#contact" class="nav-link">Contact</a>
+            </nav>
+            <div class="header-cta">
+                <a href="tel:1-800-856-950" class="phone-button" aria-label="Call support: 1-800-856-950"><svg class="phone-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg><span class="phone-text">1-800-856-950</span></a>
+                <button class="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"><span class="hamburger" aria-hidden="true"><span></span><span></span><span></span></span></button>
+            </div>
+        </div>
+        <nav class="mobile-menu" id="mobile-menu" role="navigation" aria-label="Mobile navigation">
+            <a href="index.html#support" class="nav-link">Support</a>
+            <a href="index.html#drivers" class="nav-link">Drivers</a>
+            <a href="index.html#troubleshooting" class="nav-link">Troubleshooting</a>
+            <a href="index.html#warranty" class="nav-link">Warranty</a>
+            <a href="index.html#contact" class="nav-link">Contact</a>
+            <a href="tel:1-800-856-950" class="phone-button"><svg class="phone-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>1-800-856-950</a>
+        </nav>
+    </header>
+    <main id="main-content" role="main">
+        <section class="page-hero" aria-labelledby="page-title"><div class="page-hero-inner"><h1 id="page-title">Printer Compatibility Checker</h1><p>Instantly check if your printer works with your operating system. Find the right drivers and setup guides in seconds.</p></div></section>
+        <section class="content-section" aria-labelledby="checker-title"><div class="content-inner"><header class="section-header"><span class="section-label">Check Compatibility</span><h2 id="checker-title">Enter Your Printer Details</h2></header>
+            <form class="checker-form" id="compatForm" aria-label="Printer compatibility check form">
+                <div class="form-row">
+                    <div class="form-group"><label for="brand" class="form-label">Printer Brand</label><select id="brand" class="form-select" required><option value="">Select brand...</option><option value="hp">HP</option><option value="canon">Canon</option><option value="epson">Epson</option><option value="brother">Brother</option><option value="lexmark">Lexmark</option><option value="xerox">Xerox</option><option value="samsung">Samsung</option><option value="ricoh">Ricoh</option><option value="kyocera">Kyocera</option><option value="dell">Dell</option><option value="lenovo">Lenovo</option><option value="oki">OKI</option></select></div>
+                    <div class="form-group"><label for="os" class="form-label">Your Operating System</label><select id="os" class="form-select" required><option value="">Select OS...</option><option value="win11">Windows 11</option><option value="win10">Windows 10</option><option value="win81">Windows 8.1</option><option value="mac15">macOS 15 (Sequoia)</option><option value="mac14">macOS 14 (Sonoma)</option><option value="mac13">macOS 13 (Ventura)</option><option value="mac12">macOS 12 (Monterey)</option><option value="ubuntu">Ubuntu 22.04+</option><option value="fedora">Fedora 39+</option><option value="debian">Debian 12+</option><option value="chromeos">Chrome OS</option><option value="ios">iOS / iPadOS</option><option value="android">Android</option></select></div>
+                </div>
+                <div class="form-group full-width"><label for="model" class="form-label">Printer Model (e.g., LaserJet Pro M404dn, PIXMA TS8320, EcoTank ET-2850)</label><input type="text" id="model" class="form-input" placeholder="Enter model number" required aria-describedby="model-help"></div>
+                <p id="model-help" style="font-size: 0.875rem; color: var(--gray-500);">Find it on the front, back, or bottom of your printer, or in the settings menu.</p>
+                <button type="submit" class="check-btn">Check Compatibility</button>
+            </form>
+            <div class="result-card" id="resultCard" role="region" aria-live="polite" aria-label="Compatibility results">
+                <div class="result-header"><div class="result-model" id="resultModel"></div><span class="result-badge" id="resultBadge"></span></div>
+                <div class="result-grid" id="resultGrid"></div>
+                <div class="drivers-section"><h3>Recommended Drivers & Downloads</h3><div class="driver-links" id="driverLinks"></div></div>
+            </div>
+        </div></section>
+        <section class="content-section" aria-labelledby="popular-title"><div class="content-inner"><header class="section-header"><span class="section-label">Popular Models</span><h2 id="popular-title">Quick Links for Top-Selling Printers</h2></header>
+            <div class="quick-brands"><div class="brand-grid">
+                <article class="brand-card"><h4>HP LaserJet Pro M404dn</h4><p>Monochrome laser, duplex, Ethernet</p></article>
+                <article class="brand-card"><h4>HP OfficeJet Pro 9015e</h4><p>Color inkjet, ADF, 2-sided, smart tasks</p></article>
+                <article class="brand-card"><h4>Canon PIXMA TS8320</h4><p>Photo all-in-one, 6-color, touchscreen</p></article>
+                <article class="brand-card"><h4>Canon imageCLASS MF445dw</h4><p>Monochrome laser MFP, 40ppm, duplex scan</p></article>
+                <article class="brand-card"><h4>Epson EcoTank ET-2850</h4><p>Cartridge-free, 2-yr ink included, Wi-Fi</p></article>
+                <article class="brand-card"><h4>Epson WorkForce Pro WF-4830</h4><p>Business inkjet, 25ppm, PrecisionCore</p></article>
+                <article class="brand-card"><h4>Brother HL-L2350DW</h4><p>Compact monochrome laser, wireless</p></article>
+                <article class="brand-card"><h4>Brother MFC-L3770CDW</h4><p>Color laser MFP, 25ppm, NFC</p></article>
+                <article class="brand-card"><h4>Lexmark MC3224dwe</h4><p>Color laser MFP, 24ppm, cloud-ready</p></article>
+                <article class="brand-card"><h4>Xerox VersaLink C405</h4><p>Color MFP, 36ppm, app gallery</p></article>
+            </div></div>
+        </div></section>
+        <section class="content-section" aria-labelledby="cta-title"><div class="content-inner"><div class="cta-section"><h2 id="cta-title">Can't Find Your Model?</h2><p>We support 15,000+ printer models. Our technicians can identify compatibility for any device — even discontinued ones.</p><a href="tel:1-800-856-950" class="cta-btn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>Call 1-800-856-950 for Help</a></div></div></section>
+    </main>
+    <footer class="site-footer" role="contentinfo"><div class="footer-inner"><div class="footer-grid"><div class="footer-brand"><a href="index.html" class="logo" aria-label="Printer Tech Support - Home"><span class="logo-mark" aria-hidden="true">PT</span><span class="logo-text">PrinterTech Support</span></a><p>Certified printer technicians providing 24/7 support for homes and businesses. We fix what others can't — guaranteed.</p></div><nav class="footer-column" aria-label="Support links"><h4>Support</h4><ul class="footer-links"><li><a href="index.html#support">Technical Support</a></li><li><a href="index.html#troubleshooting">Troubleshooting Guides</a></li><li><a href="https://support.hp.com/us-en/document/c01868313" target="_blank" rel="noopener">Error Code Lookup</a></li><li><a href="https://printertechsupport.example.com/remote-assistance" target="_blank" rel="noopener">Remote Assistance</a></li><li><a href="https://printertechsupport.example.com/business-plans" target="_blank" rel="noopener">Business Plans</a></li></ul></nav><nav class="footer-column" aria-label="Resources links"><h4>Resources</h4><ul class="footer-links"><li><a href="index.html#drivers">Driver Downloads</a></li><li><a href="https://support.hp.com/us-en/drivers" target="_blank" rel="noopener">HP Manual Library</a></li><li><a href="https://www.canon.com/support" target="_blank" rel="noopener">Canon Manual Library</a></li><li><a href="https://epson.com/support" target="_blank" rel="noopener">Epson Manual Library</a></li><li><a href="https://support.brother.com" target="_blank" rel="noopener">Brother Manual Library</a></li><li><a href="faq.html">FAQ Center</a></li><li><a href="compatibility.html">Compatibility Check</a></li></ul></nav><nav class="footer-column" aria-label="Warranty links"><h4>Warranty & Repair</h4><ul class="footer-links"><li><a href="index.html#warranty">Check Warranty Status</a></li><li><a href="https://support.hp.com/us-en/warranty" target="_blank" rel="noopener">HP Warranty Check</a></li><li><a href="https://www.canon.com/support/warranty" target="_blank" rel="noopener">Canon Warranty Check</a></li><li><a href="https://epson.com/warranty" target="_blank" rel="noopener">Epson Warranty Check</a></li><li><a href="https://support.brother.com/warranty" target="_blank" rel="noopener">Brother Warranty Check</a></li><li><a href="https://printertechsupport.example.com/schedule-repair" target="_blank" rel="noopener">Schedule Repair</a></li><li><a href="https://printertechsupport.example.com/service-centers" target="_blank" rel="noopener">Authorized Service Centers</a></li><li><a href="https://printertechsupport.example.com/extended-protection" target="_blank" rel="noopener">Extended Protection</a></li><li><a href="https://printertechsupport.example.com/repair-tracking" target="_blank" rel="noopener">Repair Tracking</a></li></ul></nav><nav class="footer-column" aria-label="Company links"><h4>Company</h4><ul class="footer-links"><li><a href="index.html#contact">Contact Us</a></li><li><a href="about.html">About Us</a></li><li><a href="careers.html">Careers</a></li><li><a href="press.html">Press</a></li><li><a href="partnerships.html">Partnerships</a></li></ul></nav></div><div class="footer-bottom"><p class="footer-copyright">&copy; 2025 PrinterTech Support. All rights reserved.</p><nav class="footer-legal" aria-label="Legal links"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">Cookie Policy</a><a href="#">Accessibility</a></nav><div class="footer-social" aria-label="Social media links"><a href="#" class="social-link" aria-label="Follow us on Twitter"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg></a><a href="#" class="social-link" aria-label="Follow us on LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></a><a href="#" class="social-link" aria-label="Follow us on YouTube"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 5a2 2 0 0 0-2-2H3a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2V5z"></path><polygon points="23 7 16 12 23 17 23 7"></polygon></svg></a></div></div></div></footer>
+    <script>
+        (function() {
+            'use strict';
+            const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const hamburger = document.querySelector('.hamburger');
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', function() {
+                    const isOpen = mobileMenu.classList.toggle('open');
+                    mobileMenuBtn.setAttribute('aria-expanded', isOpen);
+                    mobileMenuBtn.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+                    if (hamburger) {
+                        const spans = hamburger.querySelectorAll('span');
+                        if (isOpen) { spans[0].style.transform = 'translateY(8px) rotate(45deg)'; spans[1].style.opacity = '0'; spans[2].style.transform = 'translateY(-8px) rotate(-45deg)'; }
+                        else { spans[0].style.transform = ''; spans[1].style.opacity = ''; spans[2].style.transform = ''; }
+                    }
+                });
+                mobileMenu.querySelectorAll('.nav-link').forEach(link => {
+                    link.addEventListener('click', () => {
+                        mobileMenu.classList.remove('open');
+                        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+                        mobileMenuBtn.setAttribute('aria-label', 'Open menu');
+                        if (hamburger) { const spans = hamburger.querySelectorAll('span'); spans[0].style.transform = ''; spans[1].style.opacity = ''; spans[2].style.transform = ''; }
+                    });
+                });
+            }
+
+            // Compatibility checker logic
+            const form = document.getElementById('compatForm');
+            const resultCard = document.getElementById('resultCard');
+            const resultModel = document.getElementById('resultModel');
+            const resultBadge = document.getElementById('resultBadge');
+            const resultGrid = document.getElementById('resultGrid');
+            const driverLinks = document.getElementById('driverLinks');
+
+            // Mock compatibility database
+            const compatData = {
+                hp: {
+                    'LaserJet Pro M404dn': { win11: 'full', win10: 'full', win81: 'full', mac15: 'full', mac14: 'full', mac13: 'full', mac12: 'full', ubuntu: 'full', fedora: 'full', debian: 'full', chromeos: 'full', ios: 'airprint', android: 'mopria' },
+                    'OfficeJet Pro 9015e': { win11: 'full', win10: 'full', win81: 'full', mac15: 'full', mac14: 'full', mac13: 'full', mac12: 'full', ubuntu: 'full', fedora: 'full', debian: 'full', chromeos: 'full', ios: 'airprint', android: 'mopria' },
+                },
+                canon: {
+                    'PIXMA TS8320': { win11: 'full', win10: 'full', win81: 'full', mac15: 'full', mac14: 'full', mac13: 'full', mac12: 'full', ubuntu: 'basic', fedora: 'basic', debian: 'basic', chromeos: 'basic', ios: 'airprint', android: 'mopria' },
+                    'imageCLASS MF445dw': { win11: 'full', win10: 'full', win81: 'full', mac15: 'full', mac14: 'full', mac13: 'full', mac12: 'full', ubuntu: 'full', fedora: 'full', debian: 'full', chromeos: 'basic', ios: 'airprint', android: 'mopria' },
+                },
+                epson: {
+                    'EcoTank ET-2850': { win11: 'full', win10: 'full', win81: 'full', mac15: 'full', mac14: 'full', mac13: 'full', mac12: 'full', ubuntu: 'basic', fedora: 'basic', debian: 'basic', chromeos: 'basic', ios: 'airprint', android: 'mopria' },
+                    'WorkForce Pro WF-4830': { win11: 'full', win10: 'full', win81: 'full', mac15: 'full', mac14: 'full', mac13: 'full', mac12: 'full', ubuntu: 'full', fedora: 'full', debian: 'full', chromeos: 'basic', ios: 'airprint', android: 'mopria' },
+                },
+                brother: {
+                    'HL-L2350DW': { win11: 'full', win10: 'full', win81: 'full', mac15: 'full', mac14: 'full', mac13: 'full', mac12: 'full', ubuntu: 'full', fedora: 'full', debian: 'full', chromeos: 'basic', ios: 'airprint', android: 'mopria' },
+                    'MFC-L3770CDW': { win11: 'full', win10: 'full', win81: 'full', mac15: 'full', mac14: 'full', mac13: 'full', mac12: 'full', ubuntu: 'full', fedora: 'full', debian: 'full', chromeos: 'basic', ios: 'airprint', android: 'mopria' },
+                }
+            };
+
+            const osLabels = {
+                win11: { name: 'Windows 11', icon: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm3-13h-2v6h-2V9H9V7h6V5l4 4-4 4z"/></svg>' },
+                win10: { name: 'Windows 10', icon: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm3-13h-2v6h-2V9H9V7h6V5l4 4-4 4z"/></svg>' },
+                win81: { name: 'Windows 8.1', icon: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm3-13h-2v6h-2V9H9V7h6V5l4 4-4 4z"/></svg>' },
+                mac15: { name: 'macOS 15 (Sequoia)', icon: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.1 3.5c-.3 0-.6.1-.9.2l-2.3 2.2c-.7-.5-1.5-.8-2.3-.8-1.7 0-3.2 1.3-3.7 3-.2.7-.2 1.5-.2 2.2 0 2.8 2.2 5 5 5s5-2.2 5-5c0-.8-.1-1.6-.3-2.3l2.2-2.3c.2-.3.2-.7.1-1-.3-.5-.8-.8-1.3-.8H18.1z"/></svg>' },
+                mac14: { name: 'macOS 14 (Sonoma)', icon: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.1 3.5c-.3 0-.6.1-.9.2l-2.3 2.2c-.7-.5-1.5-.8-2.3-.8-1.7 0-3.2 1.3-3.7 3-.2.7-.2 1.5-.2 2.2 0 2.8 2.2 5 5 5s5-2.2 5-5c0-.8-.1-1.6-.3-2.3l2.2-2.3c.2-.3.2-.7.1-1-.3-.5-.8-.8-1.3-.8H18.1z"/></svg>' },
+                mac13: { name: 'macOS 13 (Ventura)', icon: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.1 3.5c-.3 0-.6.1-.9.2l-2.3 2.2c-.7-.5-1.5-.8-2.3-.8-1.7 0-3.2 1.3-3.7 3-.2.7-.2 1.5-.2 2.2 0 2.8 2.2 5 5 5s5-2.2 5-5c0-.8-.1-1.6-.3-2.3l2.2-2.3c.2-.3.2-.7.1-1-.3-.5-.8-.8-1.3-.8H18.1z"/></svg>' },
+                mac12: { name: 'macOS 12 (Monterey)', icon: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.1 3.5c-.3 0-.6.1-.9.2l-2.3 2.2c-.7-.5-1.5-.8-2.3-.8-1.7 0-3.2 1.3-3.7 3-.2.7-.2 1.5-.2 2.2 0 2.8 2.2 5 5 5s5-2.2 5-5c0-.8-.1-1.6-.3-2.3l2.2-2.3c.2-.3.2-.7.1-1-.3-.5-.8-.8-1.3-.8H18.1z"/></svg>' },
+                ubuntu: { name: 'Ubuntu 22.04+', icon: '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/><path d="M8.5 10.5l2.5 2.5 4.5-5.5"/></svg>' },
+                fedora: { name: 'Fedora 39+', icon: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5"/></svg>' },
+                debian: { name: 'Debian 12+', icon: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5"/></svg>' },
+                chromeos: { name: 'Chrome OS', icon: '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/><path d="M8.5 10.5l2.5 2.5 4.5-5.5"/></svg>' },
+                ios: { name: 'iOS / iPadOS', icon: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17 18a5 5 0 0 0-10 0M12 2a10 10 0 0 1 0 20M12 16v4"/></svg>' },
+                android: { name: 'Android', icon: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4zm10 8.5a2.5 2.5 0 0 1 0 5H8a2.5 2.5 0 0 1 0-5h8z"/></svg>' }
+            };
+
+            const driverUrls = {
+                hp: 'https://support.hp.com/us-en/drivers',
+                canon: 'https://www.canon.com/support',
+                epson: 'https://epson.com/support',
+                brother: 'https://support.brother.com',
+                lexmark: 'https://support.lexmark.com',
+                xerox: 'https://www.xerox.com/support',
+                samsung: 'https://www.samsung.com/us/support/',
+                ricoh: 'https://www.ricoh-usa.com/support',
+                kyocera: 'https://www.kyoceradocumentsolutions.us/support',
+                dell: 'https://www.dell.com/support',
+                lenovo: 'https://support.lenovo.com',
+                oki: 'https://www.okidata.com/support'
+            };
+
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const brand = document.getElementById('brand').value;
+                const os = document.getElementById('os').value;
+                const modelInput = document.getElementById('model').value.trim();
+
+                if (!brand || !os || !modelInput) return;
+
+                // Find match (case-insensitive partial match)
+                const brandData = compatData[brand];
+                let matchedModel = null;
+                let compat = null;
+
+                if (brandData) {
+                    for (const [key, value] of Object.entries(brandData)) {
+                        if (key.toLowerCase().includes(modelInput.toLowerCase()) || modelInput.toLowerCase().includes(key.toLowerCase())) {
+                            matchedModel = key;
+                            compat = value;
+                            break;
+                        }
+                    }
+                }
+
+                // Default fallback for unknown models
+                if (!compat) {
+                    compat = { win11: 'unknown', win10: 'unknown', win81: 'unknown', mac15: 'unknown', mac14: 'unknown', mac13: 'unknown', mac12: 'unknown', ubuntu: 'unknown', fedora: 'unknown', debian: 'unknown', chromeos: 'unknown', ios: 'unknown', android: 'unknown' };
+                    matchedModel = modelInput;
+                }
+
+                // Determine overall badge
+                const osCompat = compat[os];
+                let badgeClass = 'badge-unsupported';
+                let badgeText = 'Not Tested';
+                if (osCompat === 'full') { badgeClass = 'badge-supported'; badgeText = 'Fully Supported'; }
+                else if (osCompat === 'basic') { badgeClass = 'badge-partial'; badgeText = 'Basic Support'; }
+                else if (osCompat === 'airprint' || osCompat === 'mopria') { badgeClass = 'badge-supported'; badgeText = 'Native Support'; }
+
+                resultModel.textContent = matchedModel;
+                resultBadge.textContent = badgeText;
+                resultBadge.className = 'result-badge ' + badgeClass;
+
+                // Build result grid
+                resultGrid.innerHTML = '';
+                for (const [osKey, osData] of Object.entries(osLabels)) {
+                    const status = compat[osKey] || 'unknown';
+                    let statusClass = 'status-unsupported';
+                    let statusText = 'Not Tested';
+                    let notes = 'No data available for this combination.';
+
+                    if (status === 'full') { statusClass = 'status-supported'; statusText = 'Fully Supported'; notes = 'Full driver with all features available.'; }
+                    else if (status === 'basic') { statusClass = 'status-partial'; statusText = 'Basic Support'; notes = 'Print only. Scan/fax may need vendor software.'; }
+                    else if (status === 'airprint') { statusClass = 'status-supported'; statusText = 'AirPrint Native'; notes = 'No driver needed. Works out of the box.'; }
+                    else if (status === 'mopria') { statusClass = 'status-supported'; statusText = 'Mopria Certified'; notes = 'Built-in Android printing support.'; }
+
+                    const item = document.createElement('div');
+                    item.className = 'compat-item';
+                    item.innerHTML = `
+                        <div class="compat-os">${osData.icon} ${osData.name}</div>
+                        <div class="compat-status">
+                            <span class="status-dot ${statusClass}" aria-hidden="true"></span>
+                            <span>${statusText}</span>
+                        </div>
+                        <div class="compat-notes">${notes}</div>
+                    `;
+                    resultGrid.appendChild(item);
+                }
+
+                // Build driver links
+                driverLinks.innerHTML = `
+                    <a href="${driverUrls[brand]}" target="_blank" rel="noopener" class="driver-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                        Official ${brand.toUpperCase()} Drivers
+                    </a>
+                    <a href="https://www.openprinting.org/driver/" target="_blank" rel="noopener" class="driver-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                        OpenPrinting (Linux)
+                    </a>
+                    <a href="https://printertechsupport.example.com/remote-assistance" target="_blank" rel="noopener" class="driver-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                        Remote Setup Help
+                    </a>
+                `;
+
+                resultCard.classList.add('active');
+                resultCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+
+            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+            if (prefersReducedMotion.matches) { document.documentElement.style.setProperty('--transition', '0ms'); }
+            document.documentElement.classList.add('loaded');
+        })();
+    </script>
+</body>
+</html>
